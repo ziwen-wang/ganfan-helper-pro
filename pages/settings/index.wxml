@@ -1,0 +1,89 @@
+<view class="page theme-{{theme}}">
+  <view class="section">
+    <text class="title">皮肤设置</text>
+    <view class="theme-options">
+      <button class="theme-option {{theme === 'default' ? 'active' : ''}}" data-theme="default" bindtap="handleThemeChange">经典黑白</button>
+      <button class="theme-option {{theme === 'pink' ? 'active' : ''}}" data-theme="pink" bindtap="handleThemeChange">粉嫩配色</button>
+    </view>
+    <text class="theme-preview">可随时切换，不影响菜单数据</text>
+  </view>
+  <view class="section">
+    <text class="title">自定义菜单</text>
+    <view class="input-row">
+      <input class="input" placeholder="添加一个吃啥" value="{{inputValue}}" bindinput="handleInput" />
+      <button class="btn" bindtap="addItem">添加</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="title">附近餐厅扫描</text>
+    <text class="hint">使用定位获取附近餐厅名称，一键导入菜单，可继续扫描更多</text>
+    <view class="price-row">
+      <input class="input" type="number" placeholder="最低人均¥" value="{{priceMin}}" bindinput="handlePriceMin" />
+      <input class="input" type="number" placeholder="最高人均¥" value="{{priceMax}}" bindinput="handlePriceMax" />
+    </view>
+    <view class="price-row">
+      <input class="input" type="number" placeholder="范围(公里，最大5)" value="{{radiusKm}}" min="0.2" max="5" bindinput="handleRadiusKm" />
+    </view>
+    <text class="sub-hint">范围单位为公里，默认 1km（自动限制 0.2 - 5km）</text>
+    <view class="action-row">
+      <button class="btn btn-outline" bindtap="scanNearby" loading="{{scanning}}" disabled="{{scanning}}">扫描附近餐厅</button>
+      <button class="btn" bindtap="scanMore" disabled="{{scanning}}">换一批</button>
+    </view>
+  </view>
+
+  <view class="modal-mask" wx:if="{{showScanModal}}" bindtap="cancelScanPreview"></view>
+  <view class="modal" wx:if="{{showScanModal}}">
+    <view class="modal-header">
+      <view>
+        <text class="modal-title">本次共 {{scanResults.length}} 家</text>
+        <text class="modal-subtitle">可多选后进行替换或追加</text>
+      </view>
+      <button class="modal-close" bindtap="cancelScanPreview">✕</button>
+    </view>
+    <view class="modal-actions">
+      <view class="modal-actions-left">
+        <button class="icon-btn" bindtap="selectAllScan" style="width: 81rpx; display: flex; box-sizing: border-box; left: 0rpx; top: 0rpx">全选</button>
+        <button class="icon-btn" bindtap="clearScanSelection" style="width: 81rpx; display: flex; box-sizing: border-box; left: 0rpx; top: 0rpx">清空</button>
+      </view>
+      <button class="icon-btn primary" bindtap="scanMore" style="width: 174rpx; display: flex; box-sizing: border-box; left: 143rpx; top: 0rpx; position: relative">换一批</button>
+    </view>
+    <scroll-view class="modal-list" scroll-y="true">
+      <block wx:for="{{scanResults}}" wx:key="index">
+        <view class="modal-item" data-index="{{index}}" bindtap="toggleScanItem">
+          <view class="checkbox {{item.selected ? 'checked' : ''}}"></view>
+          <view class="modal-info">
+            <view class="modal-title-row">
+              <text class="modal-text">{{item.name}}</text>
+              <text class="badge-exists" wx:if="{{item.exists}}">已添加</text>
+            </view>
+            <text class="modal-sub" wx:if="{{item.address || item.distanceText}}">
+              {{item.address}}{{item.address && item.distanceText ? " · " : ""}}{{item.distanceText}}
+            </text>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+    <view class="modal-footer">
+      <button class="btn" bindtap="applyScanReplace">替换当前菜单</button>
+      <button class="btn btn-outline" bindtap="applyScanAppend">追加到菜单</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="title">当前菜单</text>
+    <view class="list">
+      <block wx:for="{{customList}}" wx:key="index">
+        <view class="list-item">
+            <text class="list-text">{{item}}</text>
+            <button class="btn btn-outline delete-btn" data-index="{{index}}" bindtap="removeItem">删除</button>
+        </view>
+      </block>
+      <view wx:if="{{customList.length === 0}}" class="empty">暂无数据</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <button class="btn btn-outline" bindtap="resetDefaults">恢复默认菜单</button>
+  </view>
+</view>

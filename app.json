@@ -1,0 +1,16 @@
+{
+  "pages": ["pages/index/index", "pages/settings/index"],
+  "window": {
+    "navigationBarTitleText": "干饭抽签助手",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于扫描附近餐厅并自动生成菜单"
+    }
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

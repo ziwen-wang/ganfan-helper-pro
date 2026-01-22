@@ -1,0 +1,46 @@
+<view class="page theme-{{theme}}">
+  <view class="hero">
+    <text class="hero-title">今天吃什么？</text>
+    <text class="hero-subtitle">一键抽签，立刻出结果</text>
+    <view class="hero-tags">
+      <text class="tag">极速抽签</text>
+      <text class="tag">震动反馈</text>
+      <text class="tag">可自定义</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="roulette">
+      <view class="roller {{rolling ? 'rolling' : ''}}">
+        <view class="roller-item muted">{{rollPrev}}</view>
+        <view class="roller-item current {{!rolling && shouldMarquee ? 'marquee-active' : ''}}">
+          <view class="marquee {{!rolling && shouldMarquee ? 'active' : ''}}">
+            <text class="marquee-text">{{rollCurrent}}</text>
+          </view>
+        </view>
+        <view class="roller-item muted">{{rollNext}}</view>
+      </view>
+      <view class="roller-mask top"></view>
+      <view class="roller-mask bottom"></view>
+      <text class="hint">点“开始抽签”即可随机</text>
+    </view>
+
+    <view class="actions">
+      <button class="btn primary full" bindtap="handleToggle">
+        {{rolling ? '停止' : '开始抽签'}}
+      </button>
+    </view>
+
+    <view class="meta">
+      <view class="meta-text">
+        <text>菜单可在设置页自定义</text>
+      </view>
+      <button class="btn link" bindtap="goSettings">去设置</button>
+    </view>
+  </view>
+
+  <view class="card share-card" wx:if="{{showSharePanel}}">
+    <text class="share-title">分享给朋友一起选</text>
+    <button class="btn primary" open-type="share">分享给朋友</button>
+  </view>
+</view>

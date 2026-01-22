@@ -1,0 +1,73 @@
+page {
+  background: var(--page-bg, #f7f7f7);
+  color: var(--text-primary, #222);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol";
+}
+
+.theme-default {
+  --page-bg: #f7f7f7;
+  --card-bg: #ffffff;
+  --text-primary: #111;
+  --text-secondary: #666;
+  --text-muted: #777;
+  --chip-bg: #ededed;
+  --chip-text: #333;
+  --roulette-bg: #f3f3f3;
+  --line: #ededed;
+  --shadow: rgba(0, 0, 0, 0.08);
+  --hint: #999;
+  --sub-hint: #aaa;
+  --input-bg: #f5f5f5;
+  --list-bg: #fafafa;
+  --share-bg: #f3f3f3;
+  --btn-bg: #111;
+  --btn-text: #fff;
+  --btn-outline-bg: #fff;
+  --btn-outline-text: #111;
+  --btn-outline-border: #111;
+  --btn-primary: linear-gradient(135deg, #111 0%, #2b2b2b 100%);
+}
+
+.theme-pink {
+  --page-bg: #fff5f8;
+  --card-bg: #ffffff;
+  --text-primary: #3a2a2f;
+  --text-secondary: #7a5b66;
+  --text-muted: #8a6b76;
+  --chip-bg: #ffe1ec;
+  --chip-text: #c24a6b;
+  --roulette-bg: #fff0f6;
+  --line: #ffd2e1;
+  --shadow: rgba(194, 74, 107, 0.12);
+  --hint: #b48a97;
+  --sub-hint: #caa0ad;
+  --input-bg: #fff1f6;
+  --list-bg: #fff7fb;
+  --share-bg: #fff0f6;
+  --btn-bg: #ff5fa2;
+  --btn-text: #fff;
+  --btn-outline-bg: #fff;
+  --btn-outline-text: #ff5fa2;
+  --btn-outline-border: #ff5fa2;
+  --btn-primary: linear-gradient(135deg, #ff5fa2 0%, #ff8fc2 100%);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 28rpx;
+  border-radius: 16rpx;
+  background: var(--btn-bg, #111);
+  color: var(--btn-text, #fff);
+  font-size: 28rpx;
+}
+
+.btn-outline {
+  background: var(--btn-outline-bg, #fff);
+  color: var(--btn-outline-text, #111);
+  border: 2rpx solid var(--btn-outline-border, #111);
+}
